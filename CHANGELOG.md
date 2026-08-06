@@ -1,11 +1,18 @@
 # Changelog
 
+## 0.4.1
+- Fix HA restart still powering the receiver on. Restoring last power state
+  no longer runs a full status refresh when HA thought the unit was on —
+  those queries are serial input and wake the amp from standby (and last
+  state is often stale ON after a remote/manual power-off). UI restore is
+  still optimistic; a real refresh waits for unsolicited power-on or user
+  action.
+
 ## 0.4.0
 - Don't wake the receiver when Home Assistant starts. The integration no
   longer sends anything on connect (no wake nudge) and no longer queries state
   at startup — both woke the amplifier from standby. The media player now
-  restores its last power state across restarts and only refreshes the full
-  status if it was on (safe, since an already-on unit won't wake).
+  restores its last power state across restarts for the UI only.
 
 ## 0.3.3
 - Detect manual power-off: the receiver sends its power-off status without a

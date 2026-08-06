@@ -14,7 +14,8 @@ from .modes import LISTENING_MODE_NAMES, SET_LISTENING_MODES
 
 # --- Read-only status queries ----------------------------------------------
 #
-# Sent on connect (and on demand) to populate state. Order is roughly the
+# Sent on demand to populate state (never on connect — that wakes standby).
+# Order is roughly the
 # order a human would read the front panel.
 QUERIES: dict[str, str] = {
     "power": "?P",

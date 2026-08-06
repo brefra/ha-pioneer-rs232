@@ -153,9 +153,13 @@ class PioneerMediaPlayer(MediaPlayerEntity, RestoreEntity):
     async def async_added_to_hass(self) -> None:
         """Subscribe to updates and restore the last known power state.
 
-        Nothing is queried at startup (that would wake the receiver). Instead
-        the main zone restores its last power state and, only if it was on,
-        requests a full refresh — safe, since an already-on unit won't wake.
+        Never send serial traffic at startup: this receiver wakes from standby
+        on any input (including status queries). HA's last state can also be
+        stale ON after a remote/manual power-off, so a startup refresh would
+        power the amp back on.
+
+        Restore the last power for the UI only. A full refresh runs later when
+        the unit actually powers on (unsolicited ``PWR0``) or the user acts.
         """
         await super().async_added_to_hass()
         self.async_on_remove(self._receiver.subscribe(self._async_on_state_update))
@@ -168,10 +172,9 @@ class PioneerMediaPlayer(MediaPlayerEntity, RestoreEntity):
             MediaPlayerState.OFF,
         ):
             return
-        was_on = last_state.state == MediaPlayerState.ON
-        self._receiver.set_optimistic_power(was_on)
-        if was_on:
-            self._receiver.request_refresh()
+        self._receiver.set_optimistic_power(
+            last_state.state == MediaPlayerState.ON
+        )
 
     @callback
     def _async_on_state_update(self, state: ReceiverState | None) -> None:

@@ -34,7 +34,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: PioneerConfigEntry) -> b
         LOGGER.error("Error connecting to Pioneer receiver at %s: %s", port, err)
         if receiver.connected:
             await receiver.disconnect()
-        raise ConfigEntryNotReady from err
+        raise ConfigEntryNotReady(
+            translation_domain=DOMAIN,
+            translation_key="cannot_connect",
+            # An ESPHome proxy URL can carry the API key in its query string
+            translation_placeholders={"port": port.split("?", 1)[0]},
+        )
 
     entry.runtime_data = receiver
 

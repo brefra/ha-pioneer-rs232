@@ -8,12 +8,12 @@ standalone ``cli.py`` test tool.
 from .const import (
     DEFAULT_BAUD,
     DEFAULT_PORT,
+    INPUT_SOURCE_SLUGS,
     MAX_VOLUME_DB,
     MIN_VOLUME_DB,
+    SLUG_TO_INPUT,
     VOLUME_DB_RANGE,
     InputSource,
-    INPUT_SOURCE_SLUGS,
-    SLUG_TO_INPUT,
 )
 from .models import MODELS, ReceiverModel
 from .modes import LISTENING_MODE_NAMES, SET_LISTENING_MODES
@@ -32,13 +32,13 @@ __all__ = [
     "MAX_VOLUME_DB",
     "MIN_VOLUME_DB",
     "MODELS",
-    "MainPlayer",
-    "PioneerReceiver",
-    "ReceiverModel",
-    "ReceiverState",
     "SET_LISTENING_MODES",
     "SLUG_TO_INPUT",
     "VOLUME_DB_RANGE",
     "InputSource",
+    "MainPlayer",
+    "PioneerReceiver",
+    "ReceiverModel",
+    "ReceiverState",
     "ZonePlayer",
 ]

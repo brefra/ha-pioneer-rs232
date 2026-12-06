@@ -15,11 +15,9 @@ from homeassistant.helpers.selector import (
     SerialPortSelector,
 )
 
-from .const import DOMAIN, LOGGER
+from .const import CONF_MODEL_NAME, DOMAIN, LOGGER
 from .pioneer_avr import PioneerReceiver
 from .pioneer_avr.models import MODELS
-
-CONF_MODEL_NAME = "model_name"
 
 # Build a flat list of (model_key, individual_name) pairs by splitting
 # grouped names like "AVR-3803 / AVC-3570 / AVR-2803" into separate entries.

@@ -6,7 +6,7 @@ Pioneer receivers that share the RS-232 protocol.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 from .const import InputSource
 

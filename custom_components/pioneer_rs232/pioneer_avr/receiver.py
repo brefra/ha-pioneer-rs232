@@ -26,7 +26,7 @@ from .const import (
     tone_code_to_db,
     tone_db_to_code,
 )
-from .models import VSX_92TXH, ReceiverModel
+from .models import ReceiverModel
 
 _LOGGER = logging.getLogger(__name__)
 
